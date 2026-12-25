@@ -31,3 +31,8 @@ dist/
 .wrangler/
 *.tsbuildinfo
 .playwright-mcp/
+
+# The notebook's own project files, kept on this computer with it.
+/requirements.txt
+/pyproject.toml
+/uv.lock
