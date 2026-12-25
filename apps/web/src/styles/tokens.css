@@ -1,0 +1,19 @@
+/* The only place colours are defined. Change the look of the whole site here. */
+:root {
+  --page: #ffffff;
+  --band: #f5f7fb;
+  --card: #ffffff;
+  --ink: #0b0d12;
+  --muted: #5b6270;
+  --line: #e3e7ee;
+  --brand: #2563eb;
+  --brand-ink: #ffffff;
+  --brand-soft: #e8efff;
+  --ok: #0f7a43;
+  --bad: #b42318;
+}
+
+@theme {
+  /* One font to start with. To use a web font, add its link in routes/__root.tsx and put its name first. */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}

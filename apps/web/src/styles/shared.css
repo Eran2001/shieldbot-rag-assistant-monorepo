@@ -1,0 +1,82 @@
+/* Used by more than one section: containers, headings, buttons, text. */
+.page-width {
+  width: 100%;
+  max-width: 75rem;
+}
+.page-width-narrow > * {
+  max-width: 46rem;
+}
+.section-alt {
+  background: var(--band);
+}
+.section-title,
+.page-title {
+  font-size: 2.25rem;
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.page-title {
+  font-size: 2.75rem;
+}
+.eyebrow {
+  color: var(--brand);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.lead {
+  color: var(--muted);
+  font-size: 1.25rem;
+}
+.body-text {
+  font-size: 1.0625rem;
+}
+.muted {
+  color: var(--muted);
+}
+.footnote {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+.button {
+  border: 0.0625rem solid transparent;
+  border-radius: 0.625rem;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.button-primary {
+  background: var(--brand);
+  color: var(--brand-ink);
+}
+.button-primary:hover {
+  background: color-mix(in oklab, var(--brand) 88%, black);
+}
+.button-quiet {
+  border-color: var(--line);
+  background: var(--card);
+  color: var(--ink);
+}
+.button-quiet:hover {
+  background: var(--band);
+}
+.button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.logo {
+  color: var(--brand);
+  text-decoration: none;
+}
+.logo-name {
+  color: var(--ink);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}

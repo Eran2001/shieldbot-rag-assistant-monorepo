@@ -1,0 +1,1291 @@
+/* Kept first on purpose. Without it, Kumo's import puts component styles above utility styles,
+   and classes such as flex-1 or hidden quietly stop working. */
+@layer properties, theme, base, components, utilities;
+
+/* Kumo must be scanned and imported before Tailwind, so its tokens register first. */
+@source "../node_modules/@cloudflare/kumo/dist/**/*.{js,jsx,ts,tsx}";
+@import "@cloudflare/kumo/styles";
+@import "tailwindcss";
+
+/* ==========================================================================
+   1. :root — light values. The approved design is built
+   on Cloudflare Kumo's colours. Everything below refers to these names.
+   ========================================================================== */
+:root {
+  --lg-brand: oklch(0.5772 0.2324 260);
+  --lg-canvas: oklch(98.75% 0 0);
+  --lg-elevated: oklch(98% 0 0);
+  --lg-recessed: oklch(96% 0 0);
+  --lg-base: oklch(100% 0 0);
+  --lg-control: oklch(100% 0 0);
+  --lg-tint: oklch(97% 0 0);
+  --lg-fill: oklch(92.2% 0 0);
+  --lg-line: oklch(14.5% 0 0 / 0.1);
+  --lg-hair: oklch(93.5% 0 0);
+  --lg-ink: oklch(21% 0.006 285.9);
+  --lg-strong: oklch(14.5% 0 0);
+  --lg-subtle: oklch(52% 0 0);
+  --lg-link: oklch(42.4% 0.199 265.6);
+  --lg-focus: oklch(15% 0 0 / 0.5);
+  --lg-ok: oklch(43.2% 0.095 166.9);
+  --lg-ok-bg: oklch(96.2% 0.043 156.7 / 0.75);
+  --lg-warn: oklch(50% 0.13 57.5);
+  --lg-warn-bg: oklch(93.1% 0.107 94.6 / 0.35);
+  --lg-warn-solid: oklch(75% 0.16 70);
+  --lg-bad: oklch(50.5% 0.213 27.5);
+  --lg-bad-bg: oklch(93.6% 0.032 17.7 / 0.6);
+  --lg-info: oklch(42.4% 0.199 265.6);
+  --lg-info-bg: oklch(93.2% 0.032 255.6 / 0.6);
+  --lg-drop: oklch(0% 0 0 / 0.06);
+  --lg-shadow: 0 0 0 0.0625rem var(--lg-line), 0 0.0625rem 0.125rem var(--lg-drop);
+  --lg-top-height: 3.5rem;
+  /* A printed report is black on white in both modes, so dark mode leaves these alone. */
+  --lg-paper: oklch(100% 0 0);
+  --lg-paper-ink: oklch(14.5% 0 0);
+  --lg-paper-line: oklch(85% 0 0);
+  /* The one text size setting: 1.125 is an eighth larger than the design. Spacing is not changed. */
+  --lg-text-scale: 1.125;
+}
+
+/* ==========================================================================
+   2. Dark — same names, dark values. Kumo switches on data-mode="dark".
+   This is the only place dark mode happens.
+   ========================================================================== */
+[data-mode="dark"] {
+  --lg-brand: oklch(52% 0.21 260);
+  --lg-canvas: oklch(10% 0 0);
+  --lg-elevated: oklch(12% 0 0);
+  --lg-recessed: oklch(8.5% 0 0);
+  --lg-base: oklch(17% 0 0);
+  --lg-control: oklch(21% 0.006 285.9);
+  --lg-tint: oklch(26.9% 0 0);
+  --lg-fill: oklch(26.9% 0 0);
+  --lg-line: oklch(32% 0 0);
+  --lg-hair: oklch(26.9% 0 0);
+  --lg-ink: oklch(97% 0 0);
+  --lg-strong: oklch(98.5% 0 0);
+  --lg-subtle: oklch(70.8% 0 0);
+  --lg-link: oklch(70.7% 0.165 254.6);
+  --lg-focus: oklch(93.5% 0 0 / 0.5);
+  --lg-ok: oklch(90.5% 0.093 164.2);
+  --lg-ok-bg: oklch(39.3% 0.096 152.3 / 0.3);
+  --lg-warn: oklch(80% 0.15 60);
+  --lg-warn-bg: oklch(35.3% 0.079 65 / 0.45);
+  --lg-bad: oklch(75% 0.17 22);
+  --lg-bad-bg: oklch(42.9% 0.176 28.7 / 0.25);
+  --lg-info: oklch(78% 0.12 254.6);
+  --lg-info-bg: oklch(38% 0.145 265.5 / 0.3);
+  --lg-drop: oklch(0% 0 0 / 0.3);
+}
+
+/* ==========================================================================
+   3. @theme — not tied to light or dark. The design uses the system font stack.
+   ========================================================================== */
+@theme {
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial,
+    sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* ==========================================================================
+   4. @theme inline — bridges the variables into Tailwind names.
+   ========================================================================== */
+@theme inline {
+  --color-lg-brand: var(--lg-brand);
+  --color-lg-base: var(--lg-base);
+  --color-lg-ink: var(--lg-ink);
+}
+
+/* ==========================================================================
+   5. @layer base — element defaults.
+   ========================================================================== */
+@layer base {
+  /* The scrollbar's place is always kept, so nothing moves sideways when it comes and goes (the user's rule) */
+  html {
+    scrollbar-gutter: stable;
+  }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: calc(0.875rem * var(--lg-text-scale));
+    line-height: 1.5;
+    color: var(--lg-ink);
+    background: var(--lg-canvas);
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 0.125rem solid var(--lg-brand);
+    outline-offset: 0.125rem;
+  }
+  button:not(:disabled),
+  [role="tab"],
+  [role="menuitem"],
+  [role="option"],
+  [role="combobox"]:not([aria-disabled="true"]),
+  a[href],
+  label[for] {
+    cursor: pointer;
+  }
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+  ::selection {
+    background: oklch(0.5772 0.2324 260 / 0.18);
+  }
+}
+
+/* ==========================================================================
+   6. @layer utilities — type, colour and small helpers.
+   ========================================================================== */
+@layer utilities {
+  .t-page {
+    font-size: calc(1.5rem * var(--lg-text-scale));
+    line-height: 1.25;
+    font-weight: 600;
+    color: var(--lg-strong);
+  }
+  .t-section {
+    font-size: calc(1rem * var(--lg-text-scale));
+    line-height: 1.4;
+    font-weight: 600;
+    color: var(--lg-strong);
+  }
+  .t-card {
+    font-size: calc(0.9375rem * var(--lg-text-scale));
+    font-weight: 600;
+    color: var(--lg-strong);
+  }
+  .t-stat {
+    font-size: calc(1.5rem * var(--lg-text-scale));
+    line-height: 1.3;
+    font-weight: 600;
+    color: var(--lg-strong);
+    font-variant-numeric: tabular-nums;
+  }
+  /* Small enough that "LKR -336,031" stays on one line in half a phone's width. */
+  .t-figure {
+    font-size: calc(1.125rem * var(--lg-text-scale));
+    font-weight: 600;
+    color: var(--lg-strong);
+  }
+  .t-sub {
+    color: var(--lg-subtle);
+  }
+  .t-small {
+    font-size: calc(0.75rem * var(--lg-text-scale));
+    color: var(--lg-subtle);
+  }
+  .t-note {
+    font-size: calc(0.8125rem * var(--lg-text-scale));
+    color: var(--lg-subtle);
+  }
+  .t-code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+  }
+  .t-strong {
+    font-weight: 600;
+    color: var(--lg-strong);
+  }
+  .t-medium {
+    font-weight: 500;
+    color: var(--lg-strong);
+  }
+  .t-info {
+    color: var(--lg-info);
+  }
+  .t-danger {
+    color: var(--lg-bad);
+  }
+  .t-success {
+    color: var(--lg-ok);
+  }
+  .t-warning {
+    color: var(--lg-warn);
+  }
+  .t-link {
+    color: var(--lg-link);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .t-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.125rem;
+  }
+  .t-tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .fw-medium {
+    font-weight: 500;
+  }
+  .fw-semibold {
+    font-weight: 600;
+  }
+
+  .tone-ok {
+    background: var(--lg-ok-bg);
+    color: var(--lg-ok);
+  }
+  .tone-warn {
+    background: var(--lg-warn-bg);
+    color: var(--lg-warn);
+  }
+  .tone-bad {
+    background: var(--lg-bad-bg);
+    color: var(--lg-bad);
+  }
+  .tone-info {
+    background: var(--lg-info-bg);
+    color: var(--lg-info);
+  }
+  .tone-mute {
+    background: var(--lg-tint);
+    color: var(--lg-subtle);
+    box-shadow: inset 0 0 0 0.0625rem var(--lg-hair);
+  }
+  .fill-brand {
+    background: var(--lg-brand);
+  }
+  .fill-warn-light {
+    background: oklch(85% 0.12 90);
+  }
+  .fill-warn {
+    background: var(--lg-warn-solid);
+  }
+  .fill-bad {
+    background: var(--lg-bad);
+  }
+  .fill-ok {
+    background: var(--lg-ok);
+  }
+}
+
+/* ==========================================================================
+   7. @layer components — the approved design's reusable patterns.
+   ========================================================================== */
+@layer components {
+  /* App frame, laid out like the Moneta merchant app: a header across the top with the logo above the
+     sidebar. The window itself scrolls, which keeps smooth scrolling working. */
+  .app-frame {
+    min-height: 100dvh;
+    background: var(--lg-canvas);
+  }
+  .app-top {
+    height: var(--lg-top-height);
+    border-bottom: 0.0625rem solid var(--lg-line);
+    background: color-mix(in oklab, var(--lg-base) 88%, transparent);
+    -webkit-backdrop-filter: saturate(1.4) blur(0.625rem);
+    backdrop-filter: saturate(1.4) blur(0.625rem);
+  }
+  .app-side {
+    height: calc(100dvh - var(--lg-top-height));
+  }
+  .app-body {
+    /* Keeps the page's own stacking order inside it, so the sidebar can open over it. */
+    isolation: isolate;
+  }
+  .app-main {
+    width: 100%;
+    max-width: 87.5rem;
+  }
+  .app-main > * {
+    animation: rise 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+  .app-main > :nth-child(2) {
+    animation-delay: 40ms;
+  }
+  .app-main > :nth-child(3) {
+    animation-delay: 80ms;
+  }
+  .app-main > :nth-child(4) {
+    animation-delay: 120ms;
+  }
+  .app-main > :nth-child(n + 5) {
+    animation-delay: 160ms;
+  }
+  .crumbs-enter {
+    animation: rise 0.36s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+
+  /* The logo above the sidebar. It narrows with the sidebar, at the same speed. */
+  .logo-cell {
+    width: var(--sidebar-width-icon);
+    height: 100%;
+    border-right: 0.0625rem solid var(--lg-line);
+    color: inherit;
+    line-height: 1.25;
+    text-decoration: none;
+    transition:
+      width 250ms cubic-bezier(0.77, 0, 0.175, 1),
+      padding-left 250ms cubic-bezier(0.77, 0, 0.175, 1);
+  }
+  .logo-cell-open {
+    width: var(--sidebar-width);
+  }
+  .logo-cell-text {
+    opacity: 0;
+    transition: opacity 200ms ease;
+  }
+  .logo-cell-open .logo-cell-text {
+    opacity: 1;
+    transition-delay: 100ms;
+  }
+  /* Hovering the collapsed rail opens it over the page, with a soft shadow. */
+  .group\/sidebar[data-state="peeking"] .side-content {
+    box-shadow: 0.5rem 0 1.5rem -0.75rem oklch(0% 0 0 / 0.3);
+  }
+  .nav-icon {
+    color: var(--lg-subtle);
+  }
+  .nav-icon-active {
+    color: var(--lg-brand);
+  }
+  .side-user {
+    border-radius: 0.5rem;
+    color: inherit;
+    line-height: 1.25;
+    text-decoration: none;
+  }
+  .side-user:hover,
+  .side-user[aria-current="page"] {
+    background: var(--lg-tint);
+  }
+
+  /* The button that opens quick search */
+
+  /* Cards: a ring and a light drop instead of a border */
+  .panel {
+    border-radius: 0.5rem;
+    background: var(--lg-base);
+    box-shadow: var(--lg-shadow);
+  }
+  .panel-head {
+    border-bottom: 0.0625rem solid var(--lg-hair);
+  }
+  .panel-foot {
+    padding: 0.625rem 1.25rem;
+    border-top: 0.0625rem solid var(--lg-hair);
+    border-radius: 0 0 0.5rem 0.5rem;
+    background: var(--lg-elevated);
+    font-size: calc(0.8125rem * var(--lg-text-scale));
+    color: var(--lg-subtle);
+  }
+  /* A row of figures, each on its own card */
+
+  /* Layout helpers */
+  .form-grid {
+    /* Used with `grid items-start`: a field with a note under it is taller, and its neighbours must not stretch to match. */
+    gap: 1rem;
+  }
+  .form-grid > * {
+    min-width: 0;
+  }
+  /* Kumo sizes a field to its longest value. This keeps it inside its column. */
+  .fill-field > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fill-field button[role="combobox"] {
+    min-width: 0;
+    overflow: hidden;
+  }
+  .search-box {
+    max-width: 22.5rem;
+  }
+  /* A list's tabs and buttons sit on the right; only its search box is on the left. */
+  .toolbar-end {
+    max-width: 100%;
+  }
+
+  /* Badges */
+  .badge {
+    height: 1.375rem;
+    border-radius: 999rem;
+    font-size: calc(0.75rem * var(--lg-text-scale));
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .badge-dot::before {
+    content: "";
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.8;
+  }
+
+  /* Chat */
+  .chat-main {
+    min-height: calc(100dvh - var(--lg-top-height) - 6rem);
+  }
+  .bubble {
+    max-width: min(42rem, 92%);
+    border-radius: 0.875rem;
+    overflow-wrap: anywhere;
+  }
+  .bubble-mine {
+    background: var(--lg-info-bg);
+    color: var(--lg-strong);
+  }
+  .bubble-text {
+    line-height: 1.6;
+  }
+  .bubble-waiting {
+    animation: waiting 1.4s ease-in-out infinite;
+  }
+  @keyframes waiting {
+    50% {
+      opacity: 0.55;
+    }
+  }
+  .source-chip {
+    border: 0.0625rem solid var(--lg-line);
+    border-radius: 999rem;
+    background: var(--lg-tint);
+    font-size: calc(0.75rem * var(--lg-text-scale));
+    color: var(--lg-link);
+  }
+  .source-chip:hover {
+    border-color: var(--lg-brand);
+  }
+  .source-text {
+    font-size: calc(0.8125rem * var(--lg-text-scale));
+    line-height: 1.7;
+  }
+  .composer {
+    background: var(--lg-canvas);
+  }
+  .chat-item {
+    border-radius: 0.5rem;
+    color: inherit;
+    line-height: 1.35;
+    text-decoration: none;
+  }
+  .chat-item:hover,
+  .chat-item[aria-current="page"] {
+    background: var(--lg-tint);
+  }
+
+  /* People */
+  .avatar {
+    width: 1.875rem;
+    height: 1.875rem;
+    border-radius: 999rem;
+    background: var(--lg-tint);
+    box-shadow: inset 0 0 0 0.0625rem var(--lg-line);
+    color: var(--lg-ink);
+    font-size: calc(0.6875rem * var(--lg-text-scale));
+    font-weight: 600;
+  }
+  .avatar-large {
+    width: 3rem;
+    height: 3rem;
+    font-size: calc(0.9375rem * var(--lg-text-scale));
+  }
+  .who {
+    line-height: 1.3;
+  }
+  .who-name {
+    font-weight: 500;
+    color: var(--lg-strong);
+  }
+  .who-meta {
+    font-size: calc(0.75rem * var(--lg-text-scale));
+    color: var(--lg-subtle);
+  }
+
+  /* Tables */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .data-table th {
+    padding: 0.625rem 1.25rem;
+    border-bottom: 0.0625rem solid var(--lg-hair);
+    background: var(--lg-elevated);
+    color: var(--lg-subtle);
+    font-size: calc(0.75rem * var(--lg-text-scale));
+    font-weight: 500;
+    text-align: left;
+    white-space: nowrap;
+  }
+  .data-table td {
+    padding: 0.6875rem 1.25rem;
+    border-bottom: 0.0625rem solid var(--lg-hair);
+    white-space: nowrap;
+  }
+  .data-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+  .data-table tbody tr:hover {
+    background: var(--lg-elevated);
+  }
+  /* A row whose turn has not come. The cells fade, as the row itself is animated. */
+  .data-table tbody tr.row-waiting:hover {
+    background: transparent;
+  }
+  .data-table tr.row-waiting td {
+    opacity: 0.45;
+  }
+  .data-table .cell-number {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .data-table .cell-end {
+    text-align: right;
+  }
+  .person-button {
+    border: 0;
+    background: transparent;
+    text-align: left;
+  }
+  /* For wide tables that share a row with another card */
+  .data-table-tight th,
+  .data-table-tight td {
+    padding-right: 0.5rem;
+    padding-left: 0.5rem;
+  }
+  .data-table-tight :is(th, td):first-child {
+    padding-left: 1.25rem;
+  }
+  .data-table-tight :is(th, td):last-child {
+    padding-right: 1rem;
+  }
+
+  /* Below 64rem a table with no card view of its own is drawn as a grid of cards: one row is one card,
+     its first cell the heading, and each cell with data-label says what it holds. */
+  @media (width < 64rem) {
+    .data-table.data-table-grid {
+      display: block;
+    }
+    .data-table-grid thead {
+      display: none;
+    }
+    .data-table.data-table-grid tbody {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+      gap: 0.75rem;
+      padding: 0.75rem;
+    }
+    .data-table.data-table-grid tr {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-content: start;
+      gap: 0.625rem 0.75rem;
+      padding: 1rem 1.25rem;
+      border-radius: 0.5rem;
+      box-shadow: var(--lg-shadow);
+    }
+    .data-table.data-table-grid td {
+      min-width: 0;
+      padding: 0;
+      border: 0;
+      text-align: left;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+    .data-table.data-table-grid td[data-label]::before {
+      content: attr(data-label);
+      display: block;
+      font-size: calc(0.75rem * var(--lg-text-scale));
+      font-weight: 400;
+      color: var(--lg-subtle);
+    }
+    .data-table.data-table-grid :is(td:first-child, .cell-wide) {
+      grid-column: 1 / -1;
+    }
+    .data-table.data-table-grid tr:has(> .cell-end) > td:first-child {
+      padding-right: 2.5rem;
+    }
+    .data-table.data-table-grid td.cell-end {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+    }
+    /* With no heading above them, the cards sit on the page like any other grid. */
+    .panel-column:not(:has(> .panel-head)):has(> .table-scroll > .data-table-grid) {
+      overflow: visible;
+      background: transparent;
+      box-shadow: none;
+    }
+    .panel-column:not(:has(> .panel-head)) > .table-scroll > .data-table.data-table-grid tbody {
+      padding: 0.125rem;
+    }
+    .panel-column:not(:has(> .panel-head)):has(> .table-scroll > .data-table-grid) > .panel-foot {
+      border-top: 0;
+      background: transparent;
+      padding-inline: 0.25rem;
+    }
+  }
+
+  /* A small square of a colour token, for the colour list on the Global components page */
+  .token-swatch {
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 0.375rem;
+    box-shadow: 0 0 0 0.0625rem var(--lg-line);
+  }
+
+  /* Facts and definition lists */
+  .def-list dt {
+    color: var(--lg-subtle);
+  }
+  .def-list dd {
+    min-width: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+    font-weight: 500;
+  }
+  .facts {
+    grid-template-columns: repeat(auto-fit, minmax(9.375rem, 1fr));
+    gap: 0.75rem;
+  }
+  .fact-label {
+    font-size: calc(0.75rem * var(--lg-text-scale));
+    color: var(--lg-subtle);
+  }
+  .fact-value {
+    font-weight: 600;
+    color: var(--lg-strong);
+  }
+
+  /* Empty, loading and error states */
+  .state {
+    text-align: center;
+  }
+  .state-icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: var(--lg-base);
+    box-shadow:
+      0 0 0 0.0625rem var(--lg-line),
+      0 0 0 0.375rem var(--lg-tint);
+    color: var(--lg-subtle);
+  }
+  .state-text {
+    max-width: 44ch;
+    color: var(--lg-subtle);
+  }
+  .skeleton-line {
+    height: 0.75rem;
+    border-radius: 0.375rem;
+    background: linear-gradient(90deg, var(--lg-tint) 25%, var(--lg-hair) 50%, var(--lg-tint) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s ease-in-out infinite;
+  }
+
+  /* Pick-one rows, such as overdue age buckets and join roles */
+  .choice {
+    width: 100%;
+    min-height: 2.5rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: transparent;
+    box-shadow: inset 0 0 0 0.0625rem var(--lg-hair);
+    text-align: left;
+  }
+  .choice:hover {
+    background: var(--lg-tint);
+  }
+  .choice:focus-within {
+    outline: 0.125rem solid var(--lg-brand);
+    outline-offset: 0.125rem;
+  }
+  .choice:focus-within:not(:has(:focus-visible)) {
+    outline: none;
+  }
+  .choice[aria-pressed="true"],
+  .choice[data-checked="true"] {
+    background: var(--lg-info-bg);
+    box-shadow: inset 0 0 0 0.09375rem var(--lg-brand);
+  }
+
+
+  /* Modals: a title and a row of buttons that stay put around a body that scrolls */
+  .overlay-head {
+    border-bottom: 0.0625rem solid var(--lg-hair);
+  }
+  .overlay-body {
+    min-height: 0;
+  }
+  .overlay-foot {
+    border-top: 0.0625rem solid var(--lg-hair);
+    background: var(--lg-elevated);
+  }
+
+
+  /* Sign-in and join pages. Each fits the window without scrolling: spacing follows the height,
+     and shorter screens get the tighter rules further down. */
+  .auth {
+    height: 100dvh;
+    background: var(--lg-canvas);
+  }
+  .auth-side {
+    min-height: 0;
+  }
+  .auth-column {
+    width: 100%;
+    max-width: 34rem;
+  }
+  .auth-card .form-grid {
+    row-gap: clamp(0.5rem, 1.6vh, 1rem);
+  }
+  .auth-card > * {
+    animation: rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .auth-card > :nth-child(2) {
+    animation-delay: 50ms;
+  }
+  .auth-card > :nth-child(3) {
+    animation-delay: 100ms;
+  }
+  .auth-card > :nth-child(n + 4) {
+    animation-delay: 150ms;
+  }
+  .draw-check {
+    stroke-dasharray: 24;
+    animation: draw-check 0.6s 0.3s ease-out both;
+  }
+
+  /* The dark brand panel beside the forms, from the approved design. It looks the same in light and
+     dark. Its picture keeps the design's own sizes and is scaled as one piece to fit the screen. */
+  .brand-panel {
+    min-height: 0;
+    border-radius: 1rem;
+    background:
+      radial-gradient(ellipse 70% 45% at 50% 112%, oklch(85% 0.06 250 / 0.6), oklch(55% 0.1 255 / 0.35) 40%, transparent 72%),
+      radial-gradient(ellipse 120% 95% at 50% 40%, #06080c 45%, #0b1524 100%);
+    box-shadow: inset 0 0 7.5rem oklch(45% 0.1 255 / 0.3);
+    color: #fff;
+  }
+  .brand-panel-title {
+    font-size: calc(1.75rem * var(--lg-text-scale));
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .brand-panel-text {
+    font-size: calc(0.9375rem * var(--lg-text-scale));
+    opacity: 0.75;
+  }
+
+  /* Full-screen messages: wrong address, access denied and the like */
+  .full-message {
+    min-height: 100dvh;
+    background: var(--lg-canvas);
+    text-align: center;
+  }
+  .full-message-code {
+    font-size: calc(4.5rem * var(--lg-text-scale));
+    line-height: 1.2;
+    font-weight: 600;
+    color: var(--lg-subtle);
+  }
+
+  .ring-progress {
+    animation: ring-in 1.1s 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .spark-line {
+    stroke-dasharray: 1;
+    animation: spark-draw 1.2s 0.2s cubic-bezier(0.6, 0, 0.2, 1) both;
+  }
+
+
+  /* Narrow screens: less padding, and wide tables scroll inside their cards */
+  @media (width < 48rem) {
+    /* Above the header, so the open drawer and its shade cover it. */
+    .app-side {
+      width: 0;
+    }
+  }
+
+  /* One list as a table or as a grid of cards. Below 64rem it is always the cards. */
+  .card-grid {
+    list-style: none;
+  }
+  .card-grid .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 0.5rem;
+  }
+  .view-choice {
+    min-width: 1.5rem;
+  }
+
+  /* Five figures: one row on a laptop or wider, three and two below that, and on a phone the last takes a row. */
+
+  /* Rows and cards that open. A card lifts a little under the pointer. */
+  .data-table tbody tr {
+    transition: background-color 150ms ease;
+  }
+  .data-table tbody tr.row-click:hover {
+    background: var(--lg-tint);
+  }
+  .card-click {
+    transition:
+      transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @media (hover: hover) {
+    .card-click:hover {
+      transform: translateY(-0.125rem);
+      box-shadow:
+        0 0 0 0.0625rem var(--lg-line),
+        0 0.625rem 1.5rem -0.75rem oklch(0% 0 0 / 0.22);
+    }
+  }
+  .open-name {
+    max-width: 100%;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    text-align: left;
+  }
+
+  /* Table rows arrive one after another */
+  .stagger-rows > tr {
+    animation: row-in 340ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: calc(90ms + var(--row-at, 10) * 32ms);
+  }
+  .stagger-rows > tr:nth-child(1) { --row-at: 0; }
+  .stagger-rows > tr:nth-child(2) { --row-at: 1; }
+  .stagger-rows > tr:nth-child(3) { --row-at: 2; }
+  .stagger-rows > tr:nth-child(4) { --row-at: 3; }
+  .stagger-rows > tr:nth-child(5) { --row-at: 4; }
+  .stagger-rows > tr:nth-child(6) { --row-at: 5; }
+  .stagger-rows > tr:nth-child(7) { --row-at: 6; }
+  .stagger-rows > tr:nth-child(8) { --row-at: 7; }
+  .stagger-rows > tr:nth-child(9) { --row-at: 8; }
+  .stagger-rows > tr:nth-child(10) { --row-at: 9; }
+  .card-grid > * {
+    animation: rise 0.42s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .card-grid > :nth-child(2) { animation-delay: 45ms; }
+  .card-grid > :nth-child(3) { animation-delay: 90ms; }
+  .card-grid > :nth-child(4) { animation-delay: 135ms; }
+  .card-grid > :nth-child(5) { animation-delay: 180ms; }
+  .card-grid > :nth-child(n + 6) { animation-delay: 225ms; }
+
+  /* Loading: the real page is drawn, in the real places, and only its values shimmer. Titles,
+     column names, labels and buttons the app already knows stay as they are. Values are found in
+     tables, cards, figures and lists of facts; anything else is marked data-value. */
+  .skeleton-rows {
+    --sk-a: oklch(91% 0 0);
+    --sk-b: oklch(95.5% 0 0);
+    --sk-fill: linear-gradient(90deg, var(--sk-a) 30%, var(--sk-b) 50%, var(--sk-a) 70%);
+  }
+  [data-mode="dark"] .skeleton-rows {
+    --sk-a: oklch(26% 0 0);
+    --sk-b: oklch(33% 0 0);
+  }
+  .skeleton-rows *,
+  .skeleton-rows *::before {
+    animation: none;
+  }
+  .skeleton-rows :is(td, .card-grid > li, dd, .fact-value, ol > li, .choice, [data-value]),
+  .skeleton-rows :is(td, .card-grid > li, dd, .fact-value, ol > li, .choice, [data-value]) *,
+  .skeleton-rows :is(input, textarea, [role="combobox"]),
+  .skeleton-rows :is(input, textarea)::placeholder,
+  .skeleton-rows [role="combobox"] * {
+    color: transparent !important;
+  }
+  /* Text inside an element of its own becomes a bar as wide as the words */
+  .skeleton-rows :is(td, .card-grid > li, ol > li, .choice, [data-value]) :not(:has(*)):not(:empty):not(.badge, .avatar, svg, svg *, [role="switch"]),
+  .skeleton-rows :is(dd, .fact-value, [data-value]):not(:has(*)):not(:empty),
+  .skeleton-rows :is(.badge, .avatar) {
+    width: fit-content;
+    max-width: 100%;
+    border-color: transparent;
+    background: var(--sk-fill) 0 0 / 250% 100%;
+    box-shadow: none;
+    color: transparent !important;
+    clip-path: inset(17% 0 17% 0 round 0.25rem);
+    animation: sk-shimmer 1.4s ease-in-out infinite;
+  }
+  /* A cell of bare text has no element of its own, so the cell draws the bar */
+  .skeleton-rows td:not(:has(*)):not(:empty) {
+    background: var(--sk-fill) no-repeat;
+    background-origin: content-box;
+    background-clip: content-box;
+    background-size: 250% 0.75rem;
+    animation: sk-shimmer-line 1.4s ease-in-out infinite;
+  }
+  .skeleton-rows .avatar {
+    width: 1.875rem;
+    clip-path: circle(50%);
+  }
+  .skeleton-rows .avatar-large {
+    width: 3rem;
+  }
+  .skeleton-rows :is(td, .card-grid > li, ol > li, .choice) svg {
+    visibility: hidden;
+  }
+  /* Charts and progress rings */
+  .skeleton-rows .choice {
+    background: transparent;
+  }
+  .skeleton-rows .ring-progress {
+    stroke: var(--sk-a);
+  }
+  .skeleton-rows .chart-placeholder,
+  .skeleton-rows .chart-placeholder-ring {
+    background: var(--sk-fill) 0 0 / 250% 100%;
+    animation: sk-shimmer 1.4s ease-in-out infinite;
+  }
+  .skeleton-rows .chart-placeholder {
+    border-radius: 0.5rem;
+    /* A row of bars, standing on the same line as the chart's */
+    mask:
+      linear-gradient(#000 0 0) bottom / 100% 0.125rem no-repeat,
+      repeating-linear-gradient(90deg, transparent 0 4%, #000 4% 12%, transparent 12% 16.666%) bottom / 100% 62% no-repeat;
+  }
+  .skeleton-rows .chart-placeholder-ring {
+    width: 13.75rem;
+    border-radius: 50%;
+    mask: radial-gradient(closest-side, transparent 68%, #000 69%);
+  }
+  /* A page that had to load stays still afterwards, and only its words come in */
+  .app-main[data-waited] > *,
+  .app-main[data-waited] .stagger-rows > tr,
+  .app-main[data-waited] .card-grid > * {
+    animation: none;
+  }
+  .app-main[data-waited] :is(td, .card-grid > li, dd, .fact-value, [data-value]) {
+    animation: reveal-ink 360ms ease-out backwards;
+  }
+  @keyframes reveal-ink {
+    from {
+      color: transparent;
+    }
+  }
+
+  /* Clicking: a soft ring grows from the spot clicked, and buttons give a little under the press */
+  .click-ripple {
+    width: 3.5rem;
+    height: 3.5rem;
+    border: 0.09375rem solid oklch(0% 0 0 / 0.2);
+    border-radius: 50%;
+    background: oklch(0% 0 0 / 0.07);
+    animation: click-ripple 480ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  [data-mode="dark"] .click-ripple {
+    border-color: oklch(100% 0 0 / 0.35);
+    background: oklch(100% 0 0 / 0.12);
+  }
+  /* `scale`, not `transform`, so it adds to whatever the button is already doing. */
+  button:not(:disabled, [role="tab"], [role="combobox"]):active {
+    scale: 0.97;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    button:active {
+      scale: 1;
+    }
+  }
+
+  /* Going to another page: the old one fades out fast, the new one fades in just after. The header
+     and the sidebar stay still. */
+  html:not([data-theme-wave]) .app-body {
+    view-transition-name: page;
+  }
+
+  @keyframes row-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.5rem);
+    }
+  }
+  @keyframes sk-shimmer-line {
+    from {
+      background-position: 100% 50%;
+    }
+    to {
+      background-position: -100% 50%;
+    }
+  }
+  @keyframes sk-shimmer {
+    from {
+      background-position: 100% 0;
+    }
+    to {
+      background-position: -100% 0;
+    }
+  }
+  @keyframes click-ripple {
+    from {
+      opacity: 1;
+      transform: scale(0.3);
+    }
+    60% {
+      opacity: 0.85;
+    }
+    to {
+      opacity: 0;
+      transform: scale(1.15);
+    }
+  }
+
+  @keyframes orbit {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes drift {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    50% {
+      translate: 0 -0.625rem;
+    }
+  }
+  @keyframes twinkle {
+    0%,
+    100% {
+      opacity: 0.25;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(0.375rem);
+    }
+  }
+  @keyframes shimmer {
+    from {
+      background-position: 200% 0;
+    }
+    to {
+      background-position: -200% 0;
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-0.5rem);
+    }
+  }
+  @keyframes ring-in {
+    from {
+      stroke-dasharray: 0 100;
+    }
+  }
+  @keyframes spark-draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes draw-check {
+    from {
+      stroke-dashoffset: 24;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+}
+
+/* ==========================================================================
+   8. No layer — third-party overrides only.
+   ========================================================================== */
+
+/* Kumo sizes its text in fixed pixels. These are the same sizes following the text setting, so its
+   buttons, fields and menus grow too. */
+:root {
+  --text-xs: calc(0.75rem * var(--lg-text-scale));
+  --text-sm: calc(0.8125rem * var(--lg-text-scale));
+  --text-base: calc(0.875rem * var(--lg-text-scale));
+  --text-lg: calc(1rem * var(--lg-text-scale));
+}
+
+/* Modals sit in the middle of the screen and rise into place, then sink away. Kumo sets its own
+   position and timing on the dialog, so these have to win over it. */
+.modal.modal {
+  top: 50%;
+  max-height: calc(100dvh - 2rem);
+  overflow: hidden;
+  translate: -50% -50%;
+  /* A frame round the box: a thin edge, a soft grey gap, then an outer edge. The shadows follow the
+     rounded corners, and the box's own overflow cannot clip them. */
+  box-shadow:
+    0 0 0 1px var(--lg-line),
+    0 0 0 0.5rem color-mix(in oklab, var(--lg-ink) 5%, var(--lg-canvas)),
+    0 0 0 calc(0.5rem + 1px) var(--lg-line),
+    0 1.5rem 3rem oklch(0% 0 0 / 0.18);
+  transition-property: scale, opacity, translate !important;
+  transition-duration: 240ms !important;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+/* The widest modal: 68rem, or the screen less a small margin. */
+.modal.modal.modal-huge {
+  width: min(68rem, calc(100vw - 2rem));
+  max-width: none;
+}
+.modal.modal[data-starting-style],
+.modal.modal[data-ending-style] {
+  translate: -50% calc(-50% + 1rem);
+  scale: 0.96;
+  opacity: 0;
+}
+
+/* The round help button that stays in the bottom right corner of a page */
+.help-fab.help-fab {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 30;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  box-shadow: 0 0.5rem 1.25rem oklch(0% 0 0 / 0.2);
+}
+
+/* Kumo nudges the icons of the collapsed rail 3px left, a little past the middle. This centres them
+   under the logo. */
+.group\/sidebar[data-state="collapsed"] [data-sidebar="menu-button"] > div {
+  translate: -0.125rem 0;
+}
+
+/* A date box reads like the other boxes, not like a button. */
+.date-trigger.date-trigger {
+  justify-content: space-between;
+  font-weight: 400;
+}
+
+/* Scrollbars inside a modal are half the usual width. */
+.modal ::-webkit-scrollbar {
+  width: 0.4375rem;
+  height: 0.4375rem;
+}
+.modal ::-webkit-scrollbar-track {
+  background: transparent;
+}
+.modal ::-webkit-scrollbar-thumb {
+  border-radius: 999rem;
+  background: color-mix(in oklab, var(--lg-ink) 24%, transparent);
+}
+
+/* The page's own scrollbar: a hairline. Setting scrollbar-width here as well would make Chrome ignore
+   these, so that is kept for browsers without them. */
+html::-webkit-scrollbar {
+  width: 0.125rem;
+  height: 0.125rem;
+}
+html::-webkit-scrollbar-track {
+  background: transparent;
+}
+html::-webkit-scrollbar-thumb {
+  border-radius: 999rem;
+  background: color-mix(in oklab, var(--lg-ink) 32%, transparent);
+}
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+  }
+}
+
+/* A long example question wraps inside its button, and a cited table wraps inside its box. */
+.example-question.example-question {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  text-align: center;
+}
+.source-table.source-table :is(th, td) {
+  white-space: normal;
+}
+
+/* Page changes fade only the page. */
+::view-transition-old(page) {
+  animation: page-out 140ms ease-in both;
+}
+::view-transition-new(page) {
+  animation: page-in 220ms ease-out 70ms both;
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Between the sign-in pages only the form moves: the old one slides away as the new one arrives.
+   The panel is drawn live, so its picture never blinks or freezes. Not while the theme is changing,
+   which sweeps across the whole screen. */
+html:not([data-theme-wave]) .auth-card {
+  view-transition-name: auth-card;
+}
+html:not([data-theme-wave]) .brand-panel {
+  view-transition-name: auth-panel;
+}
+::view-transition-group(auth-card) {
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+::view-transition-old(auth-card) {
+  animation: auth-out 180ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+::view-transition-new(auth-card) {
+  animation: auth-in 420ms 90ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+::view-transition-old(auth-panel) {
+  display: none;
+}
+::view-transition-new(auth-panel) {
+  animation: none;
+}
+@keyframes auth-out {
+  to {
+    opacity: 0;
+    translate: -1.5rem 0;
+  }
+}
+@keyframes auth-in {
+  from {
+    opacity: 0;
+    translate: 1.5rem 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* Light and dark: both pictures stay solid, and the script rolls a wave edge across the new one. */
+html[data-theme-wave]::view-transition-old(root),
+html[data-theme-wave]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html[data-theme-wave]::view-transition-old(root) {
+  z-index: 1;
+}
+html[data-theme-wave]::view-transition-new(root) {
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

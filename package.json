@@ -1,0 +1,22 @@
+{
+  "name": "shieldbot-monorepo",
+  "private": true,
+  "scripts": {
+    "install:all": "cd apps/ai && uv sync && cd ../api && go mod download && cd ../portal && npm install && cd ../web && npm install",
+    "dev": "node scripts/dev.mjs",
+    "dev:ai": "cd apps/ai && uv run shieldbot-ai",
+    "dev:api": "bash scripts/dev-api.sh",
+    "api:migrate": "bash scripts/dev-api.sh migrate up",
+    "api:staff": "bash scripts/dev-api.sh staff add",
+    "api:test": "cd apps/api && go test ./...",
+    "ai:test": "cd apps/ai && uv run ruff check . && uv run pytest",
+    "ai:eval": "cd apps/ai && uv run python eval/run_eval.py",
+    "dev:portal": "npm --prefix apps/portal run dev",
+    "portal:test": "npm --prefix apps/portal test",
+    "typecheck": "npm --prefix apps/web run typecheck && npm --prefix apps/portal run typecheck",
+    "dev:web": "npm --prefix apps/web run dev",
+    "docker:up": "docker compose up --build",
+    "docker:down": "docker compose down",
+    "docker:staff": "docker compose run --rm api staff add"
+  }
+}

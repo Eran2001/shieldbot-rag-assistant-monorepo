@@ -1,0 +1,77 @@
+# The whole product on one machine: `npm run docker:up`. For local use, not a production set-up.
+# Secrets come from the root .env. Ports are open to this machine only.
+name: shieldbot
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: shieldbot
+      POSTGRES_PASSWORD: shieldbot
+      POSTGRES_DB: shieldbot
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "shieldbot", "-d", "shieldbot"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  ai:
+    build: ./apps/ai
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:?Set OPENAI_API_KEY in .env}
+      INTERNAL_API_KEY: ${INTERNAL_API_KEY:?Set INTERNAL_API_KEY in .env}
+      LLM_MODEL: ${LLM_MODEL:-gpt-4o-mini}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-text-embedding-3-small}
+    volumes:
+      # Another knowledge base: DOCKER_KB_DIR=./path/to/folder (it needs a company.yaml).
+      - ${DOCKER_KB_DIR:-./apps/ai/sample_kb}:/app/apps/ai/sample_kb:ro
+
+  migrate:
+    build: ./apps/api
+    image: shieldbot-api
+    command: ["migrate", "up"]
+    environment: &api-env
+      APP_ENV: development
+      DATABASE_URL: postgres://shieldbot:shieldbot@db:5432/shieldbot?sslmode=disable
+      AI_URL: http://ai:8000
+      INTERNAL_API_KEY: ${INTERNAL_API_KEY:?Set INTERNAL_API_KEY in .env}
+      CORS_ORIGINS: http://localhost:5174
+      PORTAL_URL: http://localhost:5174
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    image: shieldbot-api
+    environment: *api-env
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      ai:
+        condition: service_healthy
+
+  portal:
+    build:
+      context: ./apps/portal
+      args:
+        VITE_API_URL: http://localhost:8080
+    ports:
+      - "127.0.0.1:5174:80"
+    depends_on:
+      - api
+
+  web:
+    build:
+      context: ./apps/web
+      args:
+        VITE_PORTAL_URL: http://localhost:5174
+        VITE_PUBLIC_URL: http://localhost:5176
+    ports:
+      - "127.0.0.1:5176:80"
+
+volumes:
+  db-data:

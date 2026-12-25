@@ -1,0 +1,37 @@
+[project]
+name = "shieldbot-ai"
+version = "0.1.0"
+description = "ShieldBot's AI service: retrieval and answering over the knowledge base"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "chromadb==1.5.9",
+    "fastapi>=0.142.2",
+    "openai==3.60.0",
+    "pydantic-settings>=2.15.0",
+    "pyyaml==6.0.4",
+    "rank-bm25==0.2.2",
+    "uvicorn[standard]>=0.54.0",
+]
+
+[project.scripts]
+shieldbot-ai = "shieldbot_ai:main"
+
+[build-system]
+requires = ["uv_build>=0.12.19,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = ["httpx>=0.28.1", "pytest>=9.1.1", "ruff>=0.16.9"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 110
+src = ["src", "tests"]
+extend-exclude = ["src/prompts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]

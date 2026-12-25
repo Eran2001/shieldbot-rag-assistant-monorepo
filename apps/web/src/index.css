@@ -1,0 +1,21 @@
+/*
+  Preflight is left out on purpose: the design relies on browser defaults, so the reset would change its layout.
+  Colours are defined only in styles/tokens.css. Each section has its own file below.
+*/
+@layer theme, base, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+/* Scan src/ only. Otherwise the second build pass also reads the first one's output, and the page asks
+   for a stylesheet that was never written. */
+@import "tailwindcss/utilities.css" layer(utilities) source("./");
+@import "lenis/dist/lenis.css";
+
+@import "./styles/tokens.css";
+@import "./styles/base.css";
+@import "./styles/shared.css" layer(components);
+@import "./styles/header.css" layer(components);
+@import "./styles/hero.css" layer(components);
+@import "./styles/sections.css" layer(components);
+@import "./styles/footer.css" layer(components);
+@import "./styles/responsive.css" layer(components);
+@import "./styles/screen-height.css" layer(components);

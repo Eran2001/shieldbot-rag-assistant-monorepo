@@ -1,0 +1,23 @@
+.site-header {
+  border-bottom: 0.0625rem solid var(--line);
+  background: color-mix(in oklab, var(--page) 88%, transparent);
+  backdrop-filter: blur(0.75rem);
+}
+.site-header-row {
+  min-height: 4.5rem;
+}
+.site-nav-link {
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
+}
+.site-nav-link:hover {
+  color: var(--brand);
+}
+.menu-button {
+  border: 0.0625rem solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--card);
+  color: var(--ink);
+  font-weight: 600;
+}

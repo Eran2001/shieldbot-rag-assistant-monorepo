@@ -1,0 +1,66 @@
+/* Features, steps, results and questions. Give each new section its own file when it grows. */
+.card-grid {
+  list-style: none;
+}
+.card {
+  border: 0.0625rem solid var(--line);
+  border-radius: 0.875rem;
+  background: var(--card);
+}
+.card-title {
+  font-size: 1.1875rem;
+  font-weight: 600;
+}
+.faq-item {
+  border: 0.0625rem solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--card);
+}
+.faq-item summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+.faq-item p {
+  margin-top: 0.75rem;
+}
+.step-number {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999rem;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-weight: 700;
+}
+.results-box {
+  border: 0.0625rem solid var(--line);
+  border-radius: 0.875rem;
+  background: var(--card);
+}
+.results {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.results th,
+.results td {
+  padding: 0.875rem 1.25rem;
+  border-bottom: 0.0625rem solid var(--line);
+  text-align: left;
+}
+.results tr > :not(:first-child) {
+  white-space: nowrap;
+}
+.results thead th {
+  background: var(--band);
+  font-size: 0.875rem;
+}
+.results tbody th {
+  font-weight: 500;
+}
+.results tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.results-ours {
+  color: var(--brand);
+  font-weight: 700;
+}

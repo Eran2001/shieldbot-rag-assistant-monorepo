@@ -1,0 +1,14 @@
+[project]
+name = "project-caae-3-0-level-02-shieldbot-rag-assistant"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "chromadb>=1.5.9",
+    "gradio>=6.32.0",
+    "ipykernel>=7.4.0",
+    "openai>=3.60.0",
+    "pandas>=3.1.1",
+    "python-dotenv>=1.2.4",
+    "pyyaml>=6.0.4",
+    "rank-bm25>=0.2.2",
+]

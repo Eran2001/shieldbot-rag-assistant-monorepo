@@ -1,0 +1,33 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Program materials (confidential, never upload)
+data/
+task/
+*knowledge_base*/
+*knowledge_base*.zip
+*evaluation_set.csv
+submission/
+# The notebook's outputs quote the documents and questions.
+shieldbot.ipynb
+
+# Generated
+chroma_db/
+logs/
+
+# Python
+.venv
+__pycache__/
+*.py[oc]
+.ipynb_checkpoints/
+.DS_Store
+
+# JavaScript
+node_modules/
+dist/
+.tanstack/
+.wrangler/
+*.tsbuildinfo
+.playwright-mcp/

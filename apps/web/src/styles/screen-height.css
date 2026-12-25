@@ -1,0 +1,6 @@
+/* The design assumes a tall screen. Steps for shorter desktop and laptop screens go here. */
+@media (width >= 64rem) and (height < 50rem) {
+  .hero-title {
+    font-size: 3.25rem;
+  }
+}

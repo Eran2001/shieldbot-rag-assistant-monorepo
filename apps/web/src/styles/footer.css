@@ -1,0 +1,17 @@
+.site-footer {
+  border-top: 0.0625rem solid var(--line);
+  background: var(--band);
+}
+.site-footer-about {
+  max-width: 24rem;
+}
+.site-footer-links a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.site-footer-links a:hover {
+  color: var(--brand);
+}
+.page-main {
+  min-height: 60dvh;
+}
